@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кибер-Инвентарь</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body {
+            background-color: #0d0d0d;
+            color: #00ff00;
+            font-family: monospace;
+            padding: 20px;
+        }
+        .card {
+            border: 1px solid #00ff00;
+            padding: 15px;
+            margin-bottom: 10px;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.2);
+        }
+        h2 { color: #ff0055; text-transform: uppercase; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Личное дело</h2>
+        <p>Имя: <span id="name">Неизвестно</span></p>
+        <p>ID: <span id="uid">...</span></p>
+    </div>
+
+    <div class="card">
+        <h2>Состояние</h2>
+        <p>Здоровье: 100%</p>
+        <p>Импланты: Нет</p>
+    </div>
+
+    <script>
+        // Получаем данные от Телеграма
+        let tg = window.Telegram.WebApp;
+        tg.expand(); // Раскрыть на весь экран
+
+        // Показываем имя пользователя из Телеграма
+        if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
+            document.getElementById('name').innerText = tg.initDataUnsafe.user.first_name;
+            document.getElementById('uid').innerText = tg.initDataUnsafe.user.id;
+        }
+    </script>
+</body>
+</html>
