@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"> 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Кибер-Инвентарь</title>
+    <title>РљРёР±РµСЂ-РРЅРІРµРЅС‚Р°СЂСЊ</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
         body {
@@ -18,31 +18,30 @@
             margin-bottom: 10px;
             box-shadow: 0 0 10px rgba(0, 255, 0, 0.2);
         }
-        h2 { color: #ff0055; text-transform: uppercase; }
+        h2 { color: #ff0055; text-transform: uppercase; margin-top: 0; }
     </style>
 </head>
 <body>
     <div class="card">
-        <h2>Личное дело</h2>
-        <p>Имя: <span id="name">Неизвестно</span></p>
-        <p>ID: <span id="uid">...</span></p>
+        <h2>Р›РёС‡РЅРѕРµ РґРµР»Рѕ</h2>
+        <p>РРјСЏ: <span id="name">Р—Р°РіСЂСѓР·РєР°...</span></p>
     </div>
 
     <div class="card">
-        <h2>Состояние</h2>
-        <p>Здоровье: 100%</p>
-        <p>Импланты: Нет</p>
+        <h2>РЎРѕСЃС‚РѕСЏРЅРёРµ</h2>
+        <p>Р—РґРѕСЂРѕРІСЊРµ: 100%</p>
+        <p>Р›РѕРєР°С†РёСЏ: РҐРјРµР»СЊРЅРёС†РєРёР№</p>
     </div>
 
     <script>
-        // Получаем данные от Телеграма
         let tg = window.Telegram.WebApp;
-        tg.expand(); // Раскрыть на весь экран
+        tg.expand(); // Р Р°СЃРєСЂС‹РІР°РµРј РЅР° РІРµСЃСЊ СЌРєСЂР°РЅ
 
-        // Показываем имя пользователя из Телеграма
+        // РџСЂРѕРІРµСЂСЏРµРј, Р·Р°РїСѓСЃС‚РёР»Рё Р»Рё РјС‹ СЌС‚Рѕ РІРЅСѓС‚СЂРё РўРµР»РµРіСЂР°РјР°
         if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
             document.getElementById('name').innerText = tg.initDataUnsafe.user.first_name;
-            document.getElementById('uid').innerText = tg.initDataUnsafe.user.id;
+        } else {
+            document.getElementById('name').innerText = "РќРµРёР·РІРµСЃС‚РЅС‹Р№ СЃС‚СЂР°РЅРЅРёРє";
         }
     </script>
 </body>
